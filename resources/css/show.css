@@ -1,0 +1,10 @@
+.card-full-detail{
+display: flex;
+flex-direction: column;
+text-align: start;
+align-items: start;
+}
+
+h2{
+    text-align: start;
+}
