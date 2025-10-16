@@ -15,8 +15,8 @@ class ProductController extends Controller
         return view('product.index', ["products" => $products]);
     }
 
-    public function show($id) {
-        $product = Product::with('brand')->findOrFail($id);
+    public function show(Product $product) {
+        $product->load('brand');
 
         return view('product.show', ["product" => $product]);
     }
@@ -37,14 +37,13 @@ class ProductController extends Controller
 
         Product::create($validated);
 
-        return redirect()->route('product.index');
+        return redirect()->route('product.index')->with('success', 'Product created successfully.');
 
     }
 
-    public function delete($id){
-        $product = Product::findOrFail($id);
+    public function delete(Product $product) {
         $product->delete();
 
-        return redirect()->route('product.index');
+        return redirect()->route('product.index')->with('success', 'Product deleted successfully.');
     }
 }
